@@ -4,7 +4,7 @@ import { db } from "../firebase";
 import { collection, serverTimestamp, setDoc, doc } from "firebase/firestore";
 import toast from "react-hot-toast";
 import { Plus, Trash2 } from "lucide-react";
-
+import { uploadImage } from "../uploadImage";
 const initialData = {
   name: "",
   description: "",
@@ -27,23 +27,9 @@ export default function AddProducts() {
   const [colors, setColors] = useState([]); // [{ id, name, imageUrl }]
   const [loading, setLoading] = useState(false);
 
-  // رفع الصورة على Cloudinary
-  const uploadImageCloudinary = async (file) => {
-    const data = new FormData();
-    data.append("file", file);
-    data.append("upload_preset", "handmade_upload"); // preset خاص بالمشروع
-    data.append("folder", "handmade_uploads"); // مجلد المشروع
-
+  const uploadProductImage = async (file) => {
     try {
-      const res = await fetch(
-        "https://api.cloudinary.com/v1_1/dciqod9kj/image/upload",
-        {
-          method: "POST",
-          body: data,
-        },
-      );
-      const json = await res.json();
-      return json.secure_url; // رابط الصورة النهائي
+      return await uploadImage(file, "products");
     } catch (err) {
       console.error("Error uploading image:", err);
       toast.error("Failed to upload image. Please try again.");
@@ -64,7 +50,7 @@ export default function AddProducts() {
     if (!file) return;
 
     setLoading(true);
-    const uploadedUrl = await uploadImageCloudinary(file);
+    const uploadedUrl = await uploadProductImage(file);
     if (uploadedUrl) {
       setProductData((prev) => ({ ...prev, imageUrl: uploadedUrl }));
       toast.success("Image uploaded successfully");
@@ -93,7 +79,7 @@ export default function AddProducts() {
   const handleColorFile = async (id, file) => {
     if (!file) return;
     setLoading(true);
-    const url = await uploadImageCloudinary(file);
+    const url = await uploadProductImage(file);
     if (url) {
       updateColor(id, { imageUrl: url });
       toast.success("Color image uploaded");

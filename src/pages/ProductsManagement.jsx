@@ -10,6 +10,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import { Edit, X, Plus, Trash2 } from "lucide-react";
+import { uploadImage } from "../uploadImage";
 
 const emptyEdit = {
   id: null,
@@ -96,18 +97,9 @@ export default function ProductsManagement() {
     setSelectedEdit(product.id);
   };
 
-  const uploadImageCloudinary = async (file) => {
-    const data = new FormData();
-    data.append("file", file);
-    data.append("upload_preset", "handmade_upload");
-    data.append("folder", "handmade_uploads");
+  const uploadProductImage = async (file) => {
     try {
-      const res = await fetch(
-        "https://api.cloudinary.com/v1_1/dciqod9kj/image/upload",
-        { method: "POST", body: data },
-      );
-      const json = await res.json();
-      return json.secure_url;
+      return await uploadImage(file, "products");
     } catch (err) {
       console.error("Error uploading image:", err);
       toast.error("Failed to upload image. Please try again.");
@@ -136,7 +128,7 @@ export default function ProductsManagement() {
   const handleColorFile = async (id, file) => {
     if (!file) return;
     setSaving(true);
-    const url = await uploadImageCloudinary(file);
+    const url = await uploadProductImage(file);
     if (url) {
       updateColor(id, { imageUrl: url });
       toast.success("Color image uploaded");
@@ -169,7 +161,7 @@ export default function ProductsManagement() {
     let imageUrl = editData.imageUrl;
 
     if (editData.file) {
-      const uploadedUrl = await uploadImageCloudinary(editData.file);
+      const uploadedUrl = await uploadProductImage(editData.file);
       if (!uploadedUrl) {
         setSaving(false);
         return;

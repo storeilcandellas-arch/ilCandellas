@@ -11,6 +11,7 @@ import {
   onSnapshot,
 } from "firebase/firestore";
 import Navbar from "../Navbar/Navbar";
+import { uploadImage } from "../uploadImage";
 import {
   Loader2,
   CheckCircle2,
@@ -280,10 +281,12 @@ export default function Checkout() {
     setLoading(true);
 
     try {
-      // رفع صورة التحويل (BenefitPay فقط)
       let paymentReceiptUrl = "";
       if (isBenefitPay && receiptFile) {
-        paymentReceiptUrl = await uploadReceipt(receiptFile);
+        paymentReceiptUrl = await uploadImage(
+          receiptFile,
+          `receipts/${user.uid}`,
+        );
       }
 
       const orderItems = items.map((i) => ({

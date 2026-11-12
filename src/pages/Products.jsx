@@ -12,7 +12,7 @@ import {
 } from "firebase/firestore";
 import { db, auth } from "../firebase";
 import Navbar from "../Navbar/Navbar";
-import { Heart, PackageOpen, X } from "lucide-react";
+import { Heart, PackageOpen } from "lucide-react";
 import toast from "react-hot-toast";
 import Footer from "../Footer/Footer";
 import AddToCartModal from "../AddToCartModal/AddToCartModal";
@@ -38,7 +38,7 @@ export default function Products() {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [priceFilter, setPriceFilter] = useState("");
-  const [selectedImage, setSelectedImage] = useState(null);
+
   const [categories, setCategories] = useState([]);
   const [cartProduct, setCartProduct] = useState(null);
 
@@ -215,7 +215,7 @@ export default function Products() {
                 {/* صورة الكارد */}
                 <div
                   className="relative cursor-pointer"
-                  onClick={() => setSelectedImage(product.imageUrl)}
+                  onClick={() => !product.outOfStock && setCartProduct(product)}
                 >
                   <img
                     src={product.imageUrl}
@@ -347,34 +347,6 @@ export default function Products() {
             product={cartProduct}
             onClose={() => setCartProduct(null)}
           />
-        )}
-
-        {/* Image Popup */}
-        {selectedImage && (
-          <div
-            className="fixed inset-0 bg-black/70 flex justify-center items-center z-50 p-4"
-            onClick={() => setSelectedImage(null)}
-          >
-            <div
-              className="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-lg"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className="absolute top-3 right-3 bg-white/80 p-2 rounded-full hover:bg-terracotta hover:text-white transition"
-                onClick={() => setSelectedImage(null)}
-              >
-                <X size={22} />
-              </button>
-              <motion.img
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4 }}
-                src={selectedImage}
-                alt="Product Preview"
-                className="w-full h-auto max-h-[80vh] object-contain"
-              />
-            </div>
-          </div>
         )}
       </div>
       <Footer />

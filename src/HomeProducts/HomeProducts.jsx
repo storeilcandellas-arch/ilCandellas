@@ -11,7 +11,7 @@ import {
   getDocs,
 } from "firebase/firestore";
 import { db, auth } from "../firebase";
-import { Heart, X, ArrowRight } from "lucide-react";
+import { Heart, ArrowRight } from "lucide-react";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import AddToCartModal from "../AddToCartModal/AddToCartModal";
@@ -41,7 +41,6 @@ const arrowVariants = {
 export default function HomeProducts() {
   const [products, setProducts] = useState([]);
   const [favorites, setFavorites] = useState([]);
-  const [selectedImage, setSelectedImage] = useState(null);
   const [cartProduct, setCartProduct] = useState(null);
 
   // جلب أول 6 منتجات حسب الترتيب
@@ -143,7 +142,7 @@ export default function HomeProducts() {
             {/* صورة الكارد */}
             <div
               className="relative cursor-pointer"
-              onClick={() => setSelectedImage(product.imageUrl)}
+              onClick={() => !product.outOfStock && setCartProduct(product)}
             >
               <img
                 src={product.imageUrl}
@@ -243,34 +242,6 @@ export default function HomeProducts() {
           product={cartProduct}
           onClose={() => setCartProduct(null)}
         />
-      )}
-
-      {/* Image Popup */}
-      {selectedImage && (
-        <div
-          className="fixed inset-0 bg-black/70 flex justify-center items-center z-50 p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div
-            className="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-lg"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="absolute top-3 right-3 bg-white/80 p-2 rounded-full hover:bg-terracotta hover:text-white transition"
-              onClick={() => setSelectedImage(null)}
-            >
-              <X size={22} />
-            </button>
-            <motion.img
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-              src={selectedImage}
-              alt="Enlarged product"
-              className="w-full h-auto max-h-[80vh] object-contain"
-            />
-          </div>
-        </div>
       )}
     </section>
   );

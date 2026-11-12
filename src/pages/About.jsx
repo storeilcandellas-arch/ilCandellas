@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import HandmadeHero from "../../public/cover.jpg";
+import HandmadeHero from "../../public/about.jpg";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 
@@ -15,16 +15,16 @@ export default function About() {
             alt="Candles glowing softly in a warm setting"
             className="absolute inset-0 w-full h-full object-cover opacity-90"
           />
-          <div className="absolute inset-0 bg-black/30" />
+          <div className="absolute inset-0 bg-black/50" />
 
-          {/* <motion.h2
+          <motion.h2
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
             className="relative text-4xl sm:text-3xl md:text-6xl font-playfair text-warmWhite text-center px-4"
           >
             Every Moment Deserves a Glow
-          </motion.h2> */}
+          </motion.h2>
         </section>
 
         {/*  About Content  */}
