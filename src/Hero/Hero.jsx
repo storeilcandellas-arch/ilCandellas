@@ -2,12 +2,7 @@ import ImageHero from "../../public/covermob.jpg";
 import ImageHero2 from "../../public/cover.jpg";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import {
-  FaInstagram,
-  FaFacebookF,
-  FaWhatsapp,
-  FaTiktok,
-} from "react-icons/fa6";
+import { FaInstagram, FaWhatsapp, FaTiktok } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 const socials = [
@@ -16,11 +11,7 @@ const socials = [
     href: "https://www.instagram.com/il.candellas/",
     label: "Instagram",
   },
-  {
-    icon: FaFacebookF,
-    href: "https://facebook.com/yourpage",
-    label: "Facebook",
-  },
+
   {
     icon: FaTiktok,
     href: "https://www.tiktok.com/@ilcandellas?_t=ZS-8yuIE7gpsN3&_r=1&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAadHwi4fU6SQgs1i1fmj5wt5QcUVNQBr481mRIJYOvZhqg7ReBeCN0hGTCO2YQ_aem_zFMkarUGsCHijxDEUvJ6hA",
